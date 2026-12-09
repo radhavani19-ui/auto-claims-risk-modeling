@@ -7,7 +7,7 @@ Use these tailored bullet points on your resume once you run `run_all.R` and plu
 ## Resume Project Section
 
 **Personal Auto Insurance Claims Frequency, Severity & Pure Premium Modeling** | *R, tidyverse, tidymodels, XGBoost, Shiny, testthat, GitHub Actions*  
-*GitHub:* `https://github.com/radhavani19-ui/usaa-auto-claims-risk-modeling`
+*GitHub:* `https://github.com/radhavani19-ui/auto-claims-risk-modeling`
 
 - Built an end-to-end personal auto insurance pricing pipeline in **R** (`tidyverse`, `tidymodels`, `stats::glm`) over a 25,000-policy portfolio, combining **Poisson Frequency** (with log-exposure offset) and **Gamma Severity** GLMs to predict annualized pure premium.
 - Benchmarked interpretable actuarial GLMs against a **`tidymodels` + `xgboost`** gradient-boosted model and a legacy rating baseline, achieving substantial risk-separation lift measured via **exposure-weighted Normalized Gini** and **10-decile Actual-to-Expected (A/E) lift analysis**.

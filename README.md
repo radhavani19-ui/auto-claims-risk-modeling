@@ -1,6 +1,6 @@
 # Personal Auto Insurance Claims Frequency, Severity & Pure Premium Modeling (R)
 
-[![R-CI](https://github.com/radhavani19-ui/usaa-auto-claims-risk-modeling/actions/workflows/r-ci.yml/badge.svg)](https://github.com/radhavani19-ui/usaa-auto-claims-risk-modeling/actions/workflows/r-ci.yml)
+[![R-CI](https://github.com/radhavani19-ui/auto-claims-risk-modeling/actions/workflows/r-ci.yml/badge.svg)](https://github.com/radhavani19-ui/auto-claims-risk-modeling/actions/workflows/r-ci.yml)
 
 An end-to-end, reproducible **R** data science project modeling personal auto insurance claim frequency, claim severity, and annualized pure premium. Built with `tidyverse`, `tidymodels`, `xgboost`, `shiny`, `rmarkdown`, and `testthat` to reflect production P&C insurance analytics and **SR 11-7** model risk management standards.
 
