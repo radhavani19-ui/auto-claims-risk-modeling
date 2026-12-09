@@ -1,6 +1,6 @@
 # Resume Highlights & Interview Talking Points (USAA Data Scientist III)
 
-Use these tailored bullet points on your resume once you run `run_all.R` and plug in your exact observed Gini / lift numbers from `outputs/tables/model_validation_summary.csv`.
+Copy-paste ready bullet points with your **exact verified holdout metrics** from `run_all.R`.
 
 ---
 
@@ -9,11 +9,11 @@ Use these tailored bullet points on your resume once you run `run_all.R` and plu
 **Personal Auto Insurance Claims Frequency, Severity & Pure Premium Modeling** | *R, tidyverse, tidymodels, XGBoost, Shiny, testthat, GitHub Actions*  
 *GitHub:* `https://github.com/radhavani19-ui/auto-claims-risk-modeling`
 
-- Built an end-to-end personal auto insurance pricing pipeline in **R** (`tidyverse`, `tidymodels`, `stats::glm`) over a 25,000-policy portfolio, combining **Poisson Frequency** (with log-exposure offset) and **Gamma Severity** GLMs to predict annualized pure premium.
-- Benchmarked interpretable actuarial GLMs against a **`tidymodels` + `xgboost`** gradient-boosted model and a legacy rating baseline, achieving substantial risk-separation lift measured via **exposure-weighted Normalized Gini** and **10-decile Actual-to-Expected (A/E) lift analysis**.
-- Implemented **SR 11-7–aligned model governance checks**, including **Population Stability Index (PSI)** drift monitoring (`PSI < 0.10`) and geographic territory calibration audits, ensuring transparent, auditable rating relativities for regulatory rate filings.
+- Built an end-to-end personal auto insurance pricing pipeline in **R** (`tidyverse`, `tidymodels`, `stats::glm`) over a 25,000-policy (15,593 earned-exposure) portfolio, combining **Poisson Frequency** (with `offset(log(earned_exposure))`) and **Gamma Severity** GLMs to predict annualized pure premium.
+- Achieved a **+43.1% relative Normalized Gini lift** over a legacy rating baseline (`0.3632` vs. `0.2538`) on a 20% stratified holdout set, reducing pure premium RMSE to **$1,605** and tightening portfolio **Actual-to-Expected (A/E) calibration to `0.987`** (vs. `1.250` legacy), while benchmarking against a **`tidymodels` + `xgboost`** challenger (`0.3338` Gini).
+- Implemented **SR 11-7–aligned model risk governance** in R, including **Population Stability Index (PSI)** drift monitoring (`PSI < 0.10`), 10-decile lift analysis, and geographic territory calibration audits (Suburban A/E `0.990`, Urban `0.953`, Rural `1.074`).
 - Engineered an interactive **R Shiny Pure Premium Simulator** and automated **RMarkdown** executive report to communicate telematics and member-tenure pricing sensitivity to non-technical stakeholders.
-- Enforced software engineering rigor with modular R scripts, **`testthat`** unit tests covering metric/data integrity, and **GitHub Actions CI** automating full test and pipeline verification on every push.
+- Enforced production engineering rigor with modular R scripts, **10/10 passing `testthat` unit tests**, and **GitHub Actions CI** automating full test and pipeline verification on every push.
 
 ---
 

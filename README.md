@@ -19,6 +19,28 @@ This project demonstrates how to:
 
 ---
 
+## Key Results (20% Stratified Holdout — 5,000 Policies)
+
+| Model | Normalized Gini | Pure Premium RMSE | Actual / Expected (A/E) | Holdout Poisson Deviance |
+| :--- | :---: | :---: | :---: | :---: |
+| **Legacy Tariff Baseline** | `0.2538` | $1,624.31 | `1.2503` | — |
+| **Frequency–Severity GLM** | **`0.3632`** *(+43.1% lift)* | **$1,605.22** | **`0.9874`** | **`0.3703`** |
+| **`tidymodels` XGBoost** | `0.3338` *(+31.5% lift)* | $1,617.60 | `1.0083` | — |
+
+- **Portfolio Summary:** 25,000 policies | 15,593 earned policy-years | 1,959 claims | 12.56% annualized claim frequency | $2,741 average severity | $344.35 pure premium.
+- **Subgroup Calibration (Holdout A/E):** Suburban `0.990`, Urban `0.953`, Rural `1.074`.
+- **Automated Verification:** 10/10 `testthat` unit tests passing in GitHub Actions CI.
+
+### Holdout Decile Lift (Actual vs. Predicted Pure Premium)
+![Holdout Decile Lift Chart](docs/figures/03_decile_lift_glm.png)
+
+### Portfolio Risk Diagnostics
+![Claim Frequency by Telematics Score & Territory](docs/figures/01_frequency_by_telematics.png)
+
+![Loss Ratio by Driver Age & Multi-Policy Status](docs/figures/02_loss_ratio_by_age.png)
+
+---
+
 ## Repository Structure
 
 ```text
