@@ -18,8 +18,10 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Install R dependencies
-        run: Rscript install_packages.R
+      - name: Install R dependencies (binaries + system libs)
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::testthat
 
       - name: Run unit tests (testthat)
         run: Rscript -e "testthat::test_dir('tests/testthat', stop_on_failure = TRUE)"
