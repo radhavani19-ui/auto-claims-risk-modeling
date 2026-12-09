@@ -1,0 +1,29 @@
+Package: usaaAutoClaimsRisk
+Title: Auto Insurance Claims Frequency, Severity, and Pure Premium Modeling
+Version: 0.1.0
+Authors@R: person("Radha", "Vani", email = "radhavani19-ui@users.noreply.github.com", role = c("aut", "cre"))
+Description: End-to-end R data science pipeline for personal auto insurance
+    pricing and risk modeling. Implements Poisson/Gamma GLMs and tidymodels
+    gradient-boosted trees, actuarial lift and Gini validation, SR 11-7 style
+    PSI stability and fairness diagnostics, an executive RMarkdown report,
+    and an interactive Shiny risk simulator.
+License: MIT
+Encoding: UTF-8
+Imports:
+    dplyr,
+    tidyr,
+    readr,
+    tibble,
+    ggplot2,
+    scales,
+    broom,
+    rsample,
+    parsnip,
+    recipes,
+    workflows,
+    yardstick,
+    xgboost,
+    shiny,
+    rmarkdown
+Suggests:
+    testthat (>= 3.0.0)

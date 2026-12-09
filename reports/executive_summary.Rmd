@@ -1,0 +1,55 @@
+---
+title: "Personal Auto Insurance Claims Risk & Pure Premium Modeling"
+subtitle: "Executive Summary & SR 11-7 Model Validation Report"
+author: "Radha Vani"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(readr)
+library(knitr)
+```
+
+## 1. Executive Summary
+
+This report summarizes an end-to-end personal auto insurance pricing and risk modeling study built in **R** (`tidyverse`, `tidymodels`, `stats::glm`). Using a reproducible 25,000-policy synthetic portfolio modeled after P&C personal auto dynamics, we compare:
+
+1. **Legacy Tariff Baseline** (simplified rating factors without telematics or tenure)
+2. **Frequency–Severity GLM** (Poisson GLM with log-exposure offset $\times$ Gamma GLM for claim severity)
+3. **Gradient-Boosted Trees (`tidymodels` + `xgboost`)** benchmark
+
+## 2. Portfolio Overview
+
+```{r portfolio-kpis}
+kpis <- read_csv("../outputs/tables/portfolio_kpis.csv", show_col_types = FALSE)
+kable(kpis, digits = 3, caption = "Portfolio-Level Exposure, Frequency, Severity, and Loss Ratio")
+```
+
+## 3. Holdout Model Validation & Lift
+
+```{r model-summary}
+val_tbl <- read_csv("../outputs/tables/model_validation_summary.csv", show_col_types = FALSE)
+kable(val_tbl, caption = "Out-of-Sample Model Performance Comparison (20% Holdout)")
+```
+
+![Holdout Decile Lift Chart](../outputs/figures/03_decile_lift_glm.png)
+
+## 4. Subgroup Calibration & Governance (SR 11-7)
+
+To support regulated financial-services model governance, predictions are audited for calibration across geographic territories and monitored for score distribution drift using the **Population Stability Index (PSI)**.
+
+```{r subgroup-calibration}
+cal_tbl <- read_csv("../outputs/tables/subgroup_calibration_territory.csv", show_col_types = FALSE)
+kable(cal_tbl, caption = "Holdout Actual-to-Expected (A/E) Calibration by Territory")
+```
+
+## 5. Business Recommendations
+
+- **Adopt Telematics & Tenure Factors:** Incorporating safe-driving telematics and member loyalty significantly improves risk segmentation (higher normalized Gini and tighter decile calibration).
+- **Retain GLM Interpretability for Rate Filings:** The Frequency–Severity GLM delivers strong lift while remaining transparent and auditable for state insurance rate filings.
+- **Monitor Production Drift:** Track monthly PSI (< 0.10 target) and territory Actual-to-Expected ratios (0.95–1.05 tolerance band) to trigger timely recalibration.

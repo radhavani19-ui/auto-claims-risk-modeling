@@ -1,0 +1,21 @@
+# History & session files
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+
+# RStudio project & user files
+.Rproj.user/
+
+# Generated artifacts (reproducible via run_all.R)
+data/raw/*.rds
+data/processed/*.rds
+outputs/models/*.rds
+outputs/figures/*.png
+outputs/tables/*.csv
+reports/*.html
+reports/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
